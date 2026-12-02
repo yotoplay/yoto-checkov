@@ -11,6 +11,15 @@
 - `CKV_CUSTOM_API_GATEWAY_SUBSCRIPTION_FILTER` was fixed to stop producing false failures on
   configs that use `${param:...}` variables. If you were skipping this check, you can remove
   the skip.
+- New `CKV_CUSTOM_SQS_QUEUE_ENCRYPTION` replaces the built-in `CKV_AWS_27`, which false-positives on
+  SQS queues using `SqsManagedSseEnabled: true`. Add `CKV_AWS_27` to `skip-check` in your
+  `checkov.yml` when you bump the ref:
+
+  ```yaml
+  skip-check:
+    - CKV_AWS_27
+  ```
+
 - We recommend all consumers **pin to a specific released version** (see below) rather than
   tracking the default branch.
 
